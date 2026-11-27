@@ -60,7 +60,7 @@ object ViewUtils {
     messages("return.quarter.and", displayLocalDate(from), displayLocalDate(to))
 
   def displayReturnQuarter(obligation: TaxReturnObligation)(implicit messages: Messages): String =
-    displayReturnQuarter(obligation.fromDate, obligation.toDate)
+    displayDateRangeTo(obligation.fromDate, obligation.toDate)
 
   def displayReturnQuarter(returnDisplay: ReturnDisplayApi)(implicit messages: Messages): String = {
     val charge = returnDisplay.chargeDetails.getOrElse(
