@@ -33,9 +33,6 @@
  ***********  Mobile Styling  **********
  ***************************************/
 @media only screen and (max-width: 640px) {
-  .card .card-body .govuk-heading-m {
-    color: #1d70b8;
-  }
 
   .card {
     background: #f8f8f8;
@@ -64,7 +61,6 @@
     padding: 20px 10px 0;
 
     .govuk-heading-m {
-        color: #1d70b8;
         padding-bottom: 10px;
     }
 
@@ -103,10 +99,6 @@
     background: #f8f8f8;
     padding: 20px 10px;
     margin-bottom: 20px;
-  }
-
-  .govuk-heading-m {
-    color: #1d70b8;
   }
 
 }
