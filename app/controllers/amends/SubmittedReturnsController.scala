@@ -16,32 +16,55 @@
 
 package controllers.amends
 
-import connectors.ObligationsConnector
-import controllers.actions._
+import connectors.{ObligationsConnector, TaxReturnsConnector}
+import controllers.actions.*
+import models.returns.TaxReturnObligation
+import controllers.helpers.TaxReturnHelper
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.returns.SubmittedReturnsView
+import models.requests.IdentifiedRequest
+import viewmodels.SubmittedReturnRow
+import util.EdgeOfSystem
 
 import javax.inject.Inject
-import scala.concurrent.ExecutionContext
+import scala.concurrent.{ExecutionContext, Future}
 
 class SubmittedReturnsController @Inject() (
   override val messagesApi: MessagesApi,
   identify: IdentifierAction,
   val controllerComponents: MessagesControllerComponents,
   view: SubmittedReturnsView,
-  obligationsConnector: ObligationsConnector
-)(implicit ec: ExecutionContext)
+  obligationsConnector: ObligationsConnector,
+  taxReturnHelper: TaxReturnHelper,
+  returnsConnector: TaxReturnsConnector
+)(implicit ec: ExecutionContext, edgeOfSystem: EdgeOfSystem)
     extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad: Action[AnyContent] =
     identify.async { implicit request =>
       val pptReference = request.pptReference
-
-      obligationsConnector.getFulfilled(pptReference).map { taxReturnObligations =>
-        Ok(view(taxReturnObligations))
-      }
+      for {
+        obligations <- obligationsConnector.getFulfilled(pptReference)
+        rows        <- buildRows(pptReference, obligations)
+      } yield Ok(view(rows))
+    }
+  private def buildRows(pptReference: String, obligations: Seq[TaxReturnObligation])(implicit
+    request: IdentifiedRequest[_]
+  ): Future[Seq[SubmittedReturnRow]] =
+    Future.traverse(obligations.sortBy(_.fromDate).reverse) { o =>
+      val futureReturn = taxReturnHelper.fetchTaxReturn(pptReference, o.periodKey)
+      val futureDDInProgress = returnsConnector.ddInProgress(pptReference, o.periodKey)
+      
+      for {
+        sr <- futureReturn
+        ddInProgress <- futureDDInProgress
+      } yield SubmittedReturnRow(
+        o,
+        sr.displayReturnJson.chargeReferenceAsString,
+        ViewReturnSummaryController.amendCall(o.periodKey, o.tooOldToAmend, ddInProgress.isDdCollectionInProgress)
+      )
     }
 }
