@@ -55,11 +55,11 @@ class SubmittedReturnsController @Inject() (
     request: IdentifiedRequest[_]
   ): Future[Seq[SubmittedReturnRow]] =
     Future.traverse(obligations.sortBy(_.fromDate).reverse) { o =>
-      val futureReturn = taxReturnHelper.fetchTaxReturn(pptReference, o.periodKey)
+      val futureReturn       = taxReturnHelper.fetchTaxReturn(pptReference, o.periodKey)
       val futureDDInProgress = returnsConnector.ddInProgress(pptReference, o.periodKey)
-      
+
       for {
-        sr <- futureReturn
+        sr           <- futureReturn
         ddInProgress <- futureDDInProgress
       } yield SubmittedReturnRow(
         o,

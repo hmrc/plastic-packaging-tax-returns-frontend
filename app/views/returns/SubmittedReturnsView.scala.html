@@ -47,7 +47,7 @@
               HeadCell(content = Text(messages("submittedReturns.chargereference"))),
               HeadCell(content = Text(messages("submittedReturns.action")))
             )),
-            rows = rows.map { row =>
+            rows = rows.zipWithIndex.map { case (row, i) =>
                 val o = row.obligation
                 val returnQuarter = displayReturnQuarter(o)
                 val viewCall = controllers.amends.routes.ViewReturnSummaryController.onPageLoad(o.periodKey)
@@ -56,7 +56,7 @@
                     TableRow(content = HtmlContent(
                         s"""<a class="govuk-link govuk-link--no-visited-state" href="$viewCall">
                          |<span class="govuk-visually-hidden">${messages("submittedReturns.table.view.hidden")}</span>$returnQuarter</a>""".stripMargin
-                    )),
+                    ), attributes = Map("id" -> s"return-item-${i+1}")),
                     TableRow(content = Text(row.chargeReference)),
                     TableRow(content = row.amendCall match {
                       case Right(amendCall) =>

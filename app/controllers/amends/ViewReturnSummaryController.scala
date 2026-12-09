@@ -29,7 +29,7 @@ import models.requests.DataRequest.headerCarrier
 import models.returns.{DDInProgressApi, ReturnDisplayApi, SubmittedReturn, TaxReturnObligation}
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.Results.{NotFound, Ok, Redirect}
-import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Result, Call}
+import play.api.mvc.{Action, AnyContent, Call, MessagesControllerComponents, Result}
 import util.EdgeOfSystem
 import viewmodels.PrintTaxRate
 import viewmodels.checkAnswers.ViewReturnSummaryViewModel
@@ -55,7 +55,7 @@ class ViewReturnSummaryController @Inject() (
       fetchData(periodKey).map {
         case Right((_, submittedReturn, obligation, ddInProgress)) =>
           val returnPeriod = views.ViewUtils.displayReturnQuarter(obligation)
-          val amendCall = ViewReturnSummaryController.amendCall(periodKey, obligation.tooOldToAmend, ddInProgress)
+          val amendCall    = ViewReturnSummaryController.amendCall(periodKey, obligation.tooOldToAmend, ddInProgress)
           Ok(
             view(
               returnPeriod,
@@ -150,7 +150,7 @@ object ViewReturnSummaryController {
     case object TooOld       extends Unamendable
     case object DDInProgress extends Unamendable
   }
-  
+
   def amendCall(periodKey: String, tooOldToAmend: Boolean, ddInProgress: Boolean): Either[Unamendable, Call] =
     Right(controllers.amends.routes.ViewReturnSummaryController.amendReturn(periodKey))
       .filterOrElse(_ => !tooOldToAmend, TooOld)

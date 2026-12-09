@@ -17,16 +17,24 @@
 package controllers.returns
 
 import base.{MockObligationsConnector, SpecBase}
-import connectors.ObligationsConnector
-import models.returns.TaxReturnObligation
+import connectors.{ObligationsConnector, TaxReturnsConnector}
+import controllers.helpers.TaxReturnHelper
+import models.returns.{DDInProgressApi, IdDetails, ReturnDisplayApi, ReturnDisplayDetails, SubmittedReturn, TaxReturnObligation}
+import org.mockito.ArgumentMatchers.any
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.returns.SubmittedReturnsView
+import viewmodels.SubmittedReturnRow
+import org.mockito.Mockito.{reset, when}
 
 import java.time.LocalDate
+import scala.concurrent.Future
 
 class SubmittedReturnsControllerSpec extends SpecBase with MockObligationsConnector {
+
+  private val mockTaxReturnHelper  = mock[TaxReturnHelper]
+  private val mockReturnsConnector = mock[TaxReturnsConnector]
 
   "SubmittedReturns Controller" - {
 
@@ -43,16 +51,12 @@ class SubmittedReturnsControllerSpec extends SpecBase with MockObligationsConnec
 
       running(application) {
         val request = FakeRequest(GET, controllers.amends.routes.SubmittedReturnsController.onPageLoad().url)
-
-        val result = route(application, request).value
-
-        val view = application.injector.instanceOf[SubmittedReturnsView]
-
-        val ob: Seq[TaxReturnObligation] =
-          Seq.empty
+        val result  = route(application, request).value
+        val view    = application.injector.instanceOf[SubmittedReturnsView]
+        val expectedRows: Seq[SubmittedReturnRow] = Seq.empty
 
         status(result) mustEqual OK
-        contentAsString(result) mustEqual view(ob)(request, messages(application)).toString
+        contentAsString(result) mustEqual view(expectedRows)(request, messages(application)).toString
 
       }
     }
@@ -62,7 +66,7 @@ class SubmittedReturnsControllerSpec extends SpecBase with MockObligationsConnec
       val ob: Seq[TaxReturnObligation] =
         Seq(
           TaxReturnObligation(
-            LocalDate.now(),
+            LocalDate.now().minusMonths(3),
             LocalDate.now(),
             LocalDate.now().plusWeeks(4),
             "PK1"
@@ -77,9 +81,38 @@ class SubmittedReturnsControllerSpec extends SpecBase with MockObligationsConnec
 
       mockGetFulfilledObligations(ob)
 
+      val returnDisplayDetails: ReturnDisplayDetails = ReturnDisplayDetails(1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+      val submittedReturn: SubmittedReturn = SubmittedReturn(
+        0.3,
+        ReturnDisplayApi("2019-08-28T09:30:47Z", IdDetails("", ""), Some(charge), returnDisplayDetails)
+      )
+
+      when(mockTaxReturnHelper.fetchTaxReturn(any(), any())(any()))
+        .thenReturn(Future.successful(submittedReturn))
+
+      when(mockReturnsConnector.ddInProgress(any(), any())(any()))
+        .thenReturn(Future.successful(DDInProgressApi(false)))
+
       val application = applicationBuilder(userAnswers = None).overrides(
-        bind[ObligationsConnector].toInstance(mockObligationsConnector)
+        bind[ObligationsConnector].toInstance(mockObligationsConnector),
+        bind[TaxReturnHelper].toInstance(mockTaxReturnHelper),
+        bind[TaxReturnsConnector].toInstance(mockReturnsConnector)
       ).build()
+
+      val chargeRef = submittedReturn.displayReturnJson.chargeReferenceAsString
+
+      val expectedRows: Seq[SubmittedReturnRow] = Seq(
+        SubmittedReturnRow(
+          ob(1),
+          chargeRef,
+          Right(controllers.amends.routes.ViewReturnSummaryController.amendReturn("PK2"))
+        ),
+        SubmittedReturnRow(
+          ob.head,
+          chargeRef,
+          Right(controllers.amends.routes.ViewReturnSummaryController.amendReturn("PK1"))
+        )
+      )
 
       running(application) {
         val request = FakeRequest(GET, controllers.amends.routes.SubmittedReturnsController.onPageLoad().url)
@@ -89,7 +122,7 @@ class SubmittedReturnsControllerSpec extends SpecBase with MockObligationsConnec
         val view = application.injector.instanceOf[SubmittedReturnsView]
 
         status(result) mustEqual OK
-        contentAsString(result) mustEqual view(ob)(request, messages(application)).toString
+        contentAsString(result) mustEqual view(expectedRows)(request, messages(application)).toString
 
       }
     }
