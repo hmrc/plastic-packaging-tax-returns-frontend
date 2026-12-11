@@ -24,7 +24,8 @@ trait LongFieldBehaviours extends FieldBehaviours {
     form: Form[_],
     fieldName: String,
     nonNumericError: FormError,
-    wholeNumberError: FormError
+    wholeNumberError: FormError,
+    outOfRangeError: FormError
   ): Unit = {
 
     "not bind non-numeric numbers" in {
@@ -44,13 +45,13 @@ trait LongFieldBehaviours extends FieldBehaviours {
     "not bind longs larger than Long.MaxValue" in {
       val tooBig: BigInt = BigInt(Long.MaxValue) + 1
       val result         = form.bind(Map(fieldName -> tooBig.toString)).apply(fieldName)
-      result.errors must contain only nonNumericError
+      result.errors must contain only outOfRangeError
     }
 
     "not bind longs smaller than Long.MinValue" in {
       val tooSmall: BigInt = BigInt(Long.MinValue) - 1
       val result           = form.bind(Map(fieldName -> tooSmall.toString)).apply(fieldName)
-      result.errors must contain only nonNumericError
+      result.errors must contain only outOfRangeError
     }
   }
 

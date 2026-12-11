@@ -42,7 +42,8 @@ class ExportedCreditsWeightFormProviderSpec extends LongFieldBehaviours {
       form,
       fieldName,
       nonNumericError = FormError(fieldName, "exportedCreditsWeight.error.nonNumeric"),
-      wholeNumberError = FormError(fieldName, "exportedCreditsWeight.error.wholeNumber")
+      wholeNumberError = FormError(fieldName, "exportedCreditsWeight.error.wholeNumber"),
+      outOfRangeError = FormError(fieldName, "exportedCreditsWeight.error.outOfRange")
     )
 
     behave like longFieldWithRange(

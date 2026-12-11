@@ -42,7 +42,8 @@ class ExportedPlasticPackagingWeightFormProviderSpec extends LongFieldBehaviours
       form,
       fieldName,
       nonNumericError = FormError(fieldName, "exportedPlasticPackagingWeight.error.nonNumeric"),
-      wholeNumberError = FormError(fieldName, "exportedPlasticPackagingWeight.error.wholeNumber")
+      wholeNumberError = FormError(fieldName, "exportedPlasticPackagingWeight.error.wholeNumber"),
+      outOfRangeError = FormError(fieldName, "exportedPlasticPackagingWeight.error.outOfRange")
     )
 
     behave like longFieldWithMinimum(

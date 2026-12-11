@@ -27,7 +27,8 @@ class ExportedCreditsWeightFormProvider @Inject() extends Mappings {
       "value" -> long(
         "exportedCreditsWeight.error.required",
         "exportedCreditsWeight.error.wholeNumber",
-        "exportedCreditsWeight.error.nonNumeric"
+        "exportedCreditsWeight.error.nonNumeric",
+        "exportedCreditsWeight.error.outOfRange"
       ).verifying(inRange(0L, 99999999999L, "exportedCreditsWeight.error.outOfRange"))
     )
 }

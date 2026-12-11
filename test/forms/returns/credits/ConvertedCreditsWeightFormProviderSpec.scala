@@ -42,7 +42,8 @@ class ConvertedCreditsWeightFormProviderSpec extends LongFieldBehaviours {
       form,
       fieldName,
       nonNumericError = FormError(fieldName, "converted-credits-weight.error.nonNumeric"),
-      wholeNumberError = FormError(fieldName, "converted-credits-weight.error.wholeNumber")
+      wholeNumberError = FormError(fieldName, "converted-credits-weight.error.wholeNumber"),
+      outOfRangeError = FormError(fieldName, "converted-credits-weight.error.outOfRange")
     )
 
     behave like longFieldWithRange(

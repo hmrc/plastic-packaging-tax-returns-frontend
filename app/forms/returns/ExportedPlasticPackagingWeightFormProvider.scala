@@ -28,7 +28,8 @@ class ExportedPlasticPackagingWeightFormProvider @Inject() extends Mappings {
       "value" -> long(
         "exportedPlasticPackagingWeight.error.required",
         "exportedPlasticPackagingWeight.error.wholeNumber",
-        "exportedPlasticPackagingWeight.error.nonNumeric"
+        "exportedPlasticPackagingWeight.error.nonNumeric",
+        "exportedPlasticPackagingWeight.error.outOfRange"
       )
         .verifying(minimumValue(0L, "exportedPlasticPackagingWeight.error.outOfRange"))
         .verifying(maximumValue(99999999999L, "exportedPlasticPackagingWeight.error.outOfRange"))

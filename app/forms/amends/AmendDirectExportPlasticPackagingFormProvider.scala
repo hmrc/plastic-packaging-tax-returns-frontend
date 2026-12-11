@@ -28,7 +28,8 @@ class AmendDirectExportPlasticPackagingFormProvider @Inject() extends Mappings {
       "value" -> long(
         "amendDirectExportPlasticPackaging.error.required",
         "amendDirectExportPlasticPackaging.error.wholeNumber",
-        "amendDirectExportPlasticPackaging.error.nonNumeric"
+        "amendDirectExportPlasticPackaging.error.nonNumeric",
+        "amendDirectExportPlasticPackaging.error.outOfRange"
       )
         .verifying(minimumValue(0L, "amendDirectExportPlasticPackaging.error.outOfRange"))
         .verifying(maximumValue(99999999999L, "amendDirectExportPlasticPackaging.error.outOfRange"))

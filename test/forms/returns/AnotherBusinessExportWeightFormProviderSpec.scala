@@ -42,7 +42,8 @@ class AnotherBusinessExportWeightFormProviderSpec extends LongFieldBehaviours {
       form,
       fieldName,
       nonNumericError = FormError(fieldName, "anotherBusinessExportWeight.error.nonNumeric"),
-      wholeNumberError = FormError(fieldName, "anotherBusinessExportWeight.error.wholeNumber")
+      wholeNumberError = FormError(fieldName, "anotherBusinessExportWeight.error.wholeNumber"),
+      outOfRangeError = FormError(fieldName, "anotherBusinessExportWeight.error.outOfRange")
     )
 
     behave like longFieldWithRange(

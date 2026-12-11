@@ -42,9 +42,10 @@ trait Mappings extends Formatters with Constraints {
     requiredKey: String = "error.required",
     wholeNumberKey: String = "error.wholeNumber",
     nonNumericKey: String = "error.nonNumeric",
+    outOfRangeKey: String = "error.outOfRange",
     args: Seq[String] = Seq.empty
   ): FieldMapping[Long] =
-    of(longFormatter(requiredKey, wholeNumberKey, nonNumericKey, args))
+    of(longFormatter(requiredKey, wholeNumberKey, nonNumericKey, outOfRangeKey, args))
 
   protected def boolean(
     requiredKey: String = "error.required",
