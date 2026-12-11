@@ -15,9 +15,9 @@
  *@
 
 @import models.returns.TaxReturnObligation
-@import models.obligations.PPTObligations
-@import views.html.components.{TaxReturnLink, Link, heading, paragraphBody}
-@import components.ReturnsSectionHeading
+@import viewmodels.SubmittedReturnRow
+@import controllers.amends.ViewReturnSummaryController.Unamendable
+@import views.html.components.{Link, heading, paragraphBody}
 @import views.ViewUtils.displayReturnQuarter
 @import util.EdgeOfSystem
 
@@ -25,40 +25,49 @@
         layout: templates.Layout,
         govukButton: GovukButton,
         link: Link,
-        taxReturnLink:TaxReturnLink,
         heading: heading,
-        paragraphBody: paragraphBody
+        paragraphBody: paragraphBody,
+        govukTable: GovukTable
 )(implicit edgeOfSystem: EdgeOfSystem)
 
+@(rows: Seq[SubmittedReturnRow])(implicit request: Request[_], messages: Messages)
 
-@(obligations: Seq[TaxReturnObligation])(implicit request: Request[_], messages: Messages)
-
-@returnsLine = @{
-    obligations.sortBy(_.fromDate).reverse.zipWithIndex.map {
-        case (o,i) =>
-            val linkText = messages(if(o.tooOldToAmend) "submittedReturns.viewreturn" else "submittedReturns.vieworamendreturn")
-            taxReturnLink(displayReturnQuarter(o), o, i, linkText)
-    }
-}
-
-@returnsSummary = {
-    @if(obligations.isEmpty) {
-        @paragraphBody(messages("submittedReturns.nothingsubmitted"))
-    } else {
-        <div class="govuk-inset-text">
-            @paragraphBody(messages("submittedReturns.amend.info.p1"))
-        </div>
-
-        <ul id="previous-returns-list" class="govuk-body">@returnsLine</ul>
-    }
-}
-
-@layout(pageTitle = titleNoForm(messages("submittedReturns.title"), Some(messages("return.title.tail"))), showBackLink = false) {
+@layout(pageTitle = titleNoForm(messages("submittedReturns.title"), Some(messages("return.title.tail"))), showBackLink = true) {
 
     @heading("submittedReturns.heading")
 
-    @returnsSummary
+    @if(rows.isEmpty) {
+        @paragraphBody(messages("submittedReturns.nothingsubmitted"))
+    } else {
+        @paragraphBody(messages("submittedReturns.amend.info.p1"))
 
+        @govukTable(Table(
+            head = Some(Seq(
+              HeadCell(content = Text(messages("submittedReturns.returnperiod"))),
+              HeadCell(content = Text(messages("submittedReturns.chargereference"))),
+              HeadCell(content = Text(messages("submittedReturns.action")))
+            )),
+            rows = rows.zipWithIndex.map { case (row, i) =>
+                val o = row.obligation
+                val returnQuarter = displayReturnQuarter(o)
+                val viewCall = controllers.amends.routes.ViewReturnSummaryController.onPageLoad(o.periodKey)
+
+                Seq(
+                    TableRow(content = HtmlContent(
+                        s"""<a class="govuk-link govuk-link--no-visited-state" href="$viewCall">
+                         |<span class="govuk-visually-hidden">${messages("submittedReturns.table.view.hidden")}</span>$returnQuarter</a>""".stripMargin
+                    ), attributes = Map("id" -> s"return-item-${i+1}")),
+                    TableRow(content = Text(row.chargeReference)),
+                    TableRow(content = row.amendCall match {
+                      case Right(amendCall) =>
+                        HtmlContent(link(s"amend-return-${o.periodKey}", messages("submittedReturns.table.amend") , amendCall.url))
+                      case Left(Unamendable.TooOld)       => Text("")
+                      case Left(Unamendable.DDInProgress) => Text("")
+                    })
+                )
+            }
+        ))
+    }
     <p class="govuk-body">
         @link("account-homepage", messages("submittedReturns.accounthomelink"), routes.IndexController.onPageLoad.url)
     </p>

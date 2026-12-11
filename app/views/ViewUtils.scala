@@ -55,12 +55,20 @@ object ViewUtils {
       to.getYear.toString
     )
   }
+  def displayDateRangeToQuarter(from: LocalDate, to: LocalDate)(implicit messages: Messages): String = {
+    messages(
+      "return.quarter",
+      s"${from.getDayOfMonth} ${getMonthName(from.getMonthValue)}",
+      s"${to.getDayOfMonth} ${getMonthName(to.getMonthValue)}",
+      to.getYear.toString
+    )
+  }
 
   def displayDateRangeAnd(from: LocalDate, to: LocalDate)(implicit messages: Messages): String =
     messages("return.quarter.and", displayLocalDate(from), displayLocalDate(to))
 
   def displayReturnQuarter(obligation: TaxReturnObligation)(implicit messages: Messages): String =
-    displayReturnQuarter(obligation.fromDate, obligation.toDate)
+    displayDateRangeToQuarter(obligation.fromDate, obligation.toDate)
 
   def displayReturnQuarter(returnDisplay: ReturnDisplayApi)(implicit messages: Messages): String = {
     val charge = returnDisplay.chargeDetails.getOrElse(

@@ -413,9 +413,14 @@ submittedReturns.title = View or amend submitted returns
 submittedReturns.heading = View or amend submitted returns
 submittedReturns.vieworamendreturn = View or amend return
 submittedReturns.viewreturn = View return
-submittedReturns.amend.info.p1 = You can only amend a return if it is within 4 years of the original return’s due date.
+submittedReturns.amend.info.p1 = You can only amend a return within 4 years of its original due date.
 submittedReturns.nothingsubmitted = You have not submitted any returns yet.
-submittedReturns.accounthomelink = Go to your Plastic Packaging Tax account
+submittedReturns.accounthomelink = Back to your Plastic Packaging Tax account
+submittedReturns.returnperiod = Return period
+submittedReturns.chargereference = Charge reference
+submittedReturns.action = Action
+submittedReturns.table.amend = Amend
+submittedReturns.table.view.hidden = View
 
 help.not.include = examples of things you should not include
 

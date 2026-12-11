@@ -18,6 +18,9 @@ package views.returns
 
 import base.ViewSpecBase
 import models.returns.TaxReturnObligation
+import viewmodels.SubmittedReturnRow
+import play.api.mvc.Call
+import controllers.amends.ViewReturnSummaryController.Unamendable
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import play.twirl.api.Html
@@ -33,8 +36,12 @@ class SubmittedReturnsViewSpec extends ViewSpecBase {
     TaxReturnObligation(LocalDate.now(), LocalDate.now().plusWeeks(4), LocalDate.now().plusWeeks(8), "PK2")
   )
 
-  private def createView(previousReturn: Seq[TaxReturnObligation]): Html =
-    page(previousReturn)(request, messages)
+  private def createView(previousReturn: Seq[TaxReturnObligation]): Html = {
+    val rows = previousReturn.map { o =>
+      SubmittedReturnRow(o, "CR-TEST-123", Right(Call("GET", "/amend-test")))
+    }
+    page(rows)(request, messages)
+  }
 
   "Submitted returns page" should {
 
@@ -55,7 +62,7 @@ class SubmittedReturnsViewSpec extends ViewSpecBase {
 
     }
     "have a previous return" in {
-      val previousReturn = Seq(aSequenceOfObligations(0))
+      val previousReturn = Seq(aSequenceOfObligations.head)
       val view           = createView(previousReturn)
       val doc: Document  = Jsoup.parse(view.toString())
 
@@ -71,13 +78,29 @@ class SubmittedReturnsViewSpec extends ViewSpecBase {
 
     }
 
+    "show the charge reference" in {
+      val previousReturn = Seq(aSequenceOfObligations.head)
+      val view           = createView(previousReturn)
+      val doc: Document  = Jsoup.parse(view.toString())
+
+      doc.select("td").text() must include("CR-TEST-123")
+    }
+
+    "not show an amend link when the return is too old" in {
+      val obligation = aSequenceOfObligations.head
+      val oldRow     = SubmittedReturnRow(obligation, "CR1", Left(Unamendable.TooOld))
+      val doc        = Jsoup.parse(page(Seq(oldRow))(request, messages).toString)
+
+      doc.select(s"#amend-return-${obligation.periodKey}").isEmpty mustBe true
+    }
+
     "have return link" in {
 
       val view          = createView(aSequenceOfObligations)
       val doc: Document = Jsoup.parse(view.toString())
 
       doc.getElementById("account-homepage").text must include(
-        "Go to your Plastic Packaging Tax account"
+        "Back to your Plastic Packaging Tax account"
       )
 
     }

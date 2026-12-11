@@ -424,9 +424,14 @@ submittedReturns.title = Bwrw golwg dros y Ffurflenni Treth a gyflwynwyd
 submittedReturns.heading = Bwrw golwg dros y Ffurflenni Treth a gyflwynwyd
 submittedReturns.vieworamendreturn = Bwrw golwg dros y Ffurflen Dreth
 submittedReturns.viewreturn = Bwrw golwg dros y datganiad
-submittedReturns.amend.info.p1 = Gallwch ond diwygio Ffurflen Treth Deunydd Pacio Plastig cyn pen 4 blynedd o’i dyddiad cau gwreiddiol.
+submittedReturns.amend.info.p1 = Gallwch ddiwygio Ffurflen Dreth yn ystod y 4 blynedd ar ôl y dyddiad cyflwyno gwreiddiol yn unig.
 submittedReturns.nothingsubmitted = Nid ydych wedi cyflwyno unrhyw Ffurflenni Treth hyd yn hyn.
-submittedReturns.accounthomelink = Ewch i’ch cyfrif Treth Deunydd Pacio Plastig
+submittedReturns.accounthomelink = Yn ôl i’ch cyfrif Treth Deunydd Pacio Plastig
+submittedReturns.returnperiod = Cyfnod y Ffurflen Dreth
+submittedReturns.chargereference = Cyfeirnod y tâl
+submittedReturns.action = Camau
+submittedReturns.table.amend = Diwygio
+submittedReturns.table.view.hidden = Gweld
 
 help.not.include = enghreifftiau o bethau na ddylech eu cynnwys
 
