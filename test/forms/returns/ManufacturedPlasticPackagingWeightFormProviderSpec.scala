@@ -42,7 +42,8 @@ class ManufacturedPlasticPackagingWeightFormProviderSpec extends LongFieldBehavi
       form,
       fieldName,
       nonNumericError = FormError(fieldName, "manufacturedPlasticPackagingWeight.error.nonNumeric"),
-      wholeNumberError = FormError(fieldName, "manufacturedPlasticPackagingWeight.error.wholeNumber")
+      wholeNumberError = FormError(fieldName, "manufacturedPlasticPackagingWeight.error.wholeNumber"),
+      outOfRangeError = FormError(fieldName, "manufacturedPlasticPackagingWeight.error.outOfRange.high")
     )
 
     behave like mandatoryField(

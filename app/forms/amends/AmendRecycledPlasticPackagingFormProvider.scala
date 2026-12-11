@@ -28,7 +28,8 @@ class AmendRecycledPlasticPackagingFormProvider @Inject() extends Mappings {
       "value" -> long(
         "amendRecycledPlasticPackaging.error.required",
         "amendRecycledPlasticPackaging.error.wholeNumber",
-        "amendRecycledPlasticPackaging.error.nonNumeric"
+        "amendRecycledPlasticPackaging.error.nonNumeric",
+        "amendRecycledPlasticPackaging.error.outOfRange.high"
       )
         .verifying(minimumValue(0L, "amendRecycledPlasticPackaging.error.outOfRange.low"))
         .verifying(maximumValue(99999999999L, "amendRecycledPlasticPackaging.error.outOfRange.high"))

@@ -42,7 +42,8 @@ class NonExportedHumanMedicinesPlasticPackagingWeightFormProviderSpec extends Lo
       form,
       fieldName,
       nonNumericError = FormError(fieldName, "nonExportedHumanMedicinesPlasticPackagingWeight.error.nonNumeric"),
-      wholeNumberError = FormError(fieldName, "nonExportedHumanMedicinesPlasticPackagingWeight.error.wholeNumber")
+      wholeNumberError = FormError(fieldName, "nonExportedHumanMedicinesPlasticPackagingWeight.error.wholeNumber"),
+      outOfRangeError = FormError(fieldName, "nonExportedHumanMedicinesPlasticPackagingWeight.error.outOfRange.high")
     )
 
     behave like longFieldWithMinimum(

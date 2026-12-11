@@ -38,7 +38,8 @@ class AmendManufacturedPlasticPackagingFormProviderSpec extends LongFieldBehavio
       form,
       fieldName,
       nonNumericError = FormError(fieldName, "amendManufacturedPlasticPackaging.error.nonNumeric"),
-      wholeNumberError = FormError(fieldName, "amendManufacturedPlasticPackaging.error.wholeNumber")
+      wholeNumberError = FormError(fieldName, "amendManufacturedPlasticPackaging.error.wholeNumber"),
+      outOfRangeError = FormError(fieldName, "amendManufacturedPlasticPackaging.error.outOfRange.high")
     )
 
     behave like longFieldWithMinimum(

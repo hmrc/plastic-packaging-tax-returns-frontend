@@ -38,7 +38,8 @@ class AmendHumanMedicinePlasticPackagingFormProviderSpec extends LongFieldBehavi
       form,
       fieldName,
       nonNumericError = FormError(fieldName, "amendHumanMedicinePlasticPackaging.error.nonNumeric"),
-      wholeNumberError = FormError(fieldName, "amendHumanMedicinePlasticPackaging.error.wholeNumber")
+      wholeNumberError = FormError(fieldName, "amendHumanMedicinePlasticPackaging.error.wholeNumber"),
+      outOfRangeError = FormError(fieldName, "amendHumanMedicinePlasticPackaging.error.outOfRange.high")
     )
 
     behave like longFieldWithMinimum(

@@ -28,7 +28,8 @@ class AmendHumanMedicinePlasticPackagingFormProvider @Inject() extends Mappings 
       "value" -> long(
         "amendHumanMedicinePlasticPackaging.error.required",
         "amendHumanMedicinePlasticPackaging.error.wholeNumber",
-        "amendHumanMedicinePlasticPackaging.error.nonNumeric"
+        "amendHumanMedicinePlasticPackaging.error.nonNumeric",
+        "amendHumanMedicinePlasticPackaging.error.outOfRange.high"
       )
         .verifying(minimumValue(0L, "amendHumanMedicinePlasticPackaging.error.outOfRange.low"))
         .verifying(maximumValue(99999999999L, "amendHumanMedicinePlasticPackaging.error.outOfRange.high"))

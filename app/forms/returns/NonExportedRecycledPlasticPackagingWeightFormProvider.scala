@@ -28,7 +28,8 @@ class NonExportedRecycledPlasticPackagingWeightFormProvider @Inject() extends Ma
       "value" -> long(
         "NonExportRecycledPlasticPackagingWeight.error.required",
         "NonExportRecycledPlasticPackagingWeight.error.wholeNumber",
-        "NonExportRecycledPlasticPackagingWeight.error.nonNumeric"
+        "NonExportRecycledPlasticPackagingWeight.error.nonNumeric",
+        "NonExportRecycledPlasticPackagingWeight.error.outOfRange.high"
       )
         .verifying(minimumValue(0L, "NonExportRecycledPlasticPackagingWeight.error.outOfRange.low"))
         .verifying(maximumValue(99999999999L, "NonExportRecycledPlasticPackagingWeight.error.outOfRange.high"))

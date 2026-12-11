@@ -38,7 +38,8 @@ class AmendNonExportedRecycledPlasticPackagingFormProviderSpec extends LongField
       form,
       fieldName,
       nonNumericError = FormError(fieldName, "amendRecycledPlasticPackaging.error.nonNumeric"),
-      wholeNumberError = FormError(fieldName, "amendRecycledPlasticPackaging.error.wholeNumber")
+      wholeNumberError = FormError(fieldName, "amendRecycledPlasticPackaging.error.wholeNumber"),
+      outOfRangeError = FormError(fieldName, "amendRecycledPlasticPackaging.error.outOfRange.high")
     )
 
     behave like longFieldWithMinimum(

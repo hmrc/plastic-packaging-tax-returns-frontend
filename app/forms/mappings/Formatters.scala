@@ -20,6 +20,7 @@ import models.Enumerable
 import play.api.data.FormError
 import play.api.data.format.Formatter
 
+import scala.util.Try
 import scala.util.control.Exception.nonFatalCatch
 
 trait Formatters {
@@ -97,6 +98,7 @@ trait Formatters {
     requiredKey: String,
     wholeNumberKey: String,
     nonNumericKey: String,
+    outOfRangeKey: String,
     args: Seq[String] = Seq.empty
   ): Formatter[Long] =
     new Formatter[Long] {
@@ -115,9 +117,9 @@ trait Formatters {
               if (numString.matches(decimalRegexp)) {
                 Left(Seq(FormError(key, wholeNumberKey, args)))
               } else {
-                nonFatalCatch
-                  .either(numString.toLong)
-                  .left.map(_ => Seq(FormError(key, nonNumericKey, args)))
+                Try(numString.toLong).toEither.left.map { _ =>
+                  Seq(FormError(key, outOfRangeKey, args))
+                }
               }
             case _ => Left(Seq(FormError(key, nonNumericKey, args)))
           }

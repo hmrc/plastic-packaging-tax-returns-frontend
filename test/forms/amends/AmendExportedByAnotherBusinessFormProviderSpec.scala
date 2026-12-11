@@ -42,7 +42,8 @@ class AmendExportedByAnotherBusinessFormProviderSpec extends LongFieldBehaviours
       form,
       fieldName,
       nonNumericError = FormError(fieldName, "amendExportedByAnotherBusiness.error.nonNumeric"),
-      wholeNumberError = FormError(fieldName, "amendExportedByAnotherBusiness.error.wholeNumber")
+      wholeNumberError = FormError(fieldName, "amendExportedByAnotherBusiness.error.wholeNumber"),
+      outOfRangeError = FormError(fieldName, "amendExportedByAnotherBusiness.error.outOfRange")
     )
 
     behave like longFieldWithMinimum(
